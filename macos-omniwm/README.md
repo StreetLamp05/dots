@@ -1,0 +1,53 @@
+# macOS: OmniWM
+
+A niri-style scrolling desktop on macOS, ported from
+[`../linux-niri-mango-dms`](../linux-niri-mango-dms/). Built with OmniWM 0.9.7
+on macOS 27.2 (Apple Silicon). SIP stays on.
+
+## Install
+
+Needs [Homebrew](https://brew.sh).
+
+```sh
+./install.sh --dry-run   # preview
+./install.sh             # apps + config (--no-apps for config only)
+~/mac-rice/resume.sh     # turn it on
+```
+
+Grant OmniWM Accessibility and Input Monitoring, then choose **Skip Setup**.
+Trackpad changes may need a log out and in.
+
+## Turning it off
+
+| Command | Effect |
+|---------|--------|
+| `Option+Shift+E` or `~/mac-rice/pause.sh` | Quit OmniWM, restore the original macOS settings, stop starting at login |
+| `~/mac-rice/resume.sh` | Turn it back on, and start at login |
+| `~/mac-rice/uninstall.sh` | Pause, then remove OmniWM and the config links; asks before removing the other apps |
+
+The original settings are saved in `~/mac-rice/backup`, which is specific to
+each Mac and not tracked here.
+
+## Keys
+
+| Linux | Mac |
+|-------|-----|
+| Super | Option |
+| Super+Ctrl | Control+Option |
+| mango's Alt binds (F, E, X, N) | Option+Command |
+| mango's Alt+Z scratchpad | Option+Z |
+
+All binds are in `omniwm/init.luau`; layout, gaps, borders and gestures are in
+`omniwm/settings.luau`.
+
+## What's here
+
+| Path | What |
+|------|------|
+| `omniwm/` | OmniWM settings and keybinds |
+| `kitty/`, `fish/` | Linux configs adapted for macOS |
+| `touched-settings.txt` | Every macOS setting this changes |
+| `apps-added.txt` | Other apps it installs |
+
+The live config is `~/mac-rice`, not this folder. After changing it, copy the
+edited files back here to keep the repo current.

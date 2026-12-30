@@ -1,0 +1,10 @@
+# domain|key|type|value to use while the rice is active
+com.apple.AppleMultitouchTrackpad|TrackpadThreeFingerHorizSwipeGesture|int|0
+com.apple.AppleMultitouchTrackpad|TrackpadThreeFingerVertSwipeGesture|int|0
+com.apple.AppleMultitouchTrackpad|TrackpadFourFingerVertSwipeGesture|int|0
+com.apple.driver.AppleBluetoothMultitouch.trackpad|TrackpadThreeFingerHorizSwipeGesture|int|0
+com.apple.driver.AppleBluetoothMultitouch.trackpad|TrackpadThreeFingerVertSwipeGesture|int|0
+com.apple.driver.AppleBluetoothMultitouch.trackpad|TrackpadFourFingerVertSwipeGesture|int|0
+com.apple.dock|autohide|bool|true
+com.apple.dock|mru-spaces|bool|false
+com.apple.WindowManager|EnableStandardClickToShowDesktop|bool|false
