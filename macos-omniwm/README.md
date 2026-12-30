@@ -45,7 +45,9 @@ All binds are in `omniwm/init.luau`; layout, gaps, borders and gestures are in
 | Path | What |
 |------|------|
 | `omniwm/` | OmniWM settings and keybinds |
-| `kitty/`, `fish/` | Linux configs adapted for macOS |
+| `ghostty/` | Terminal, with the look of the Linux kitty config; runs zsh |
+| `zsh/` | CachyOS zsh look (Powerlevel10k, Oh My Zsh), used in Ghostty only; `p10k.zsh` is the prompt, copied to `~/.p10k.zsh` |
+| `fish/` | Linux config adapted for macOS |
 | `touched-settings.txt` | Every macOS setting this changes |
 | `apps-added.txt` | Other apps it installs |
 

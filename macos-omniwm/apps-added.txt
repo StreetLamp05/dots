@@ -1,3 +1,11 @@
-cask kitty
+cask ghostty
 cask google-chrome
 formula fish
+cask font-meslo-for-powerlevel10k
+formula powerlevel10k
+formula zsh-autosuggestions
+formula zsh-syntax-highlighting
+formula zsh-history-substring-search
+formula zsh-completions
+formula fzf
+formula eza

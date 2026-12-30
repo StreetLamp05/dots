@@ -77,7 +77,7 @@ set("Option+N", function() wm.dispatch("shell", "toggle", "notifications") end)
 set("Control+Option+P", function() wm.dispatch("shell", "toggle", "control-center") end)
 
 -- Apps
-local terminal = sh("/Applications/kitty.app/Contents/MacOS/kitty --single-instance --directory \"$HOME\" || open -a Terminal")
+local terminal = sh("open -a Ghostty \"$HOME\" || open -a Terminal")
 set("Option+T", terminal)
 set("Option+Return", terminal)
 set("Option+B", sh("open -a 'Google Chrome' || open -a Safari"))

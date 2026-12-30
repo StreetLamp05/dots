@@ -1,0 +1,16 @@
+# Look of ../linux-niri-mango-dms/kitty. Appearance only: shortcuts and
+# behaviour are Ghostty's own, and the shell is the login shell (zsh).
+theme = dank-dark
+# Background of Terminal's "Clear Dark" profile, instead of the theme's #141218.
+background = #212734
+font-family = MesloLGS NF
+font-size = 12
+window-padding-x = 12
+window-padding-y = 12
+background-opacity = 0.95
+background-blur = 32
+macos-titlebar-style = hidden
+cursor-style = block
+
+# Not looks: lets the OmniWM terminal shortcut open a new window.
+macos-dock-drop-behavior = new-window
