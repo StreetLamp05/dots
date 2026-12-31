@@ -2,6 +2,7 @@
 # pause.sh, then remove OmniWM and the config links. Asks before removing the other apps.
 # Keeps ~/mac-rice and Homebrew.
 "$HOME/mac-rice/pause.sh"
+. "$HOME/mac-rice/lib.sh"; disable_helpers
 pgrep -x OmniWM >/dev/null && { echo "Quit OmniWM first, then run this again."; exit 1; }
 for n in omniwm ghostty fish; do
   L="$HOME/.config/$n"

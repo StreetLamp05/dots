@@ -21,7 +21,8 @@ Trackpad changes may need a log out and in.
 
 | Command | Effect |
 |---------|--------|
-| `Option+Shift+E` or `~/mac-rice/pause.sh` | Quit OmniWM, restore the original macOS settings, stop starting at login |
+| `Option+Shift+E` | Switch between OmniWM and normal macOS (works in both) |
+| `~/mac-rice/pause.sh` | Quit OmniWM, restore the original macOS settings, stop starting at login |
 | `~/mac-rice/resume.sh` | Turn it back on, and start at login |
 | `~/mac-rice/uninstall.sh` | Pause, then remove OmniWM and the config links; asks before removing the other apps |
 
@@ -48,6 +49,8 @@ All binds are in `omniwm/init.luau`; layout, gaps, borders and gestures are in
 | `ghostty/` | Terminal, with the look of the Linux kitty config; runs zsh |
 | `zsh/` | CachyOS zsh look (Powerlevel10k, Oh My Zsh), used in Ghostty only; `p10k.zsh` is the prompt, copied to `~/.p10k.zsh` |
 | `fish/` | Linux config adapted for macOS |
+| `toggle/` | Small background helper that listens for `Option+Shift+E`; built on first `resume.sh` |
+| `scroll/` | Small background helper that reverses mouse wheels but not trackpads; needs Accessibility for `mac-rice-scroll` |
 | `touched-settings.txt` | Every macOS setting this changes |
 | `apps-added.txt` | Other apps it installs |
 

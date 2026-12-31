@@ -36,3 +36,31 @@ enable_login() {
 PLIST
 }
 disable_login() { rm -f "$AGENT"; }
+
+# Background helpers. They stay on in both modes; uninstall.sh removes them.
+#   toggle: Option+Shift+E    scroll: reverses mouse wheels, not trackpads
+helper_on() { # name source
+  local label="local.mac-rice.$1" bin="$RICE/$1/mac-rice-$1" src="$RICE/$1/$2"
+  local plist="$HOME/Library/LaunchAgents/$label.plist"
+  if [ ! -x "$bin" ] || [ "$src" -nt "$bin" ]; then
+    xcrun swiftc -O "$src" -o "$bin" || { echo "Could not build the $1 helper." >&2; return 1; }
+  fi
+  launchctl print "gui/$UID/$label" >/dev/null 2>&1 && return 0
+  mkdir -p "$HOME/Library/LaunchAgents"
+  cat > "$plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>$label</string>
+  <key>ProgramArguments</key><array><string>$bin</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+  <key>StandardOutPath</key><string>/tmp/mac-rice-$1.log</string>
+  <key>StandardErrorPath</key><string>/tmp/mac-rice-$1.log</string>
+</dict></plist>
+PLIST
+  launchctl bootstrap "gui/$UID" "$plist"
+}
+helper_off() { launchctl bootout "gui/$UID/local.mac-rice.$1" 2>/dev/null; rm -f "$HOME/Library/LaunchAgents/local.mac-rice.$1.plist"; }
+enable_helpers() { helper_on toggle hotkey.swift; helper_on scroll scroll.swift; }
+disable_helpers() { helper_off toggle; helper_off scroll; }

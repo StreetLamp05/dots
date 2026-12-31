@@ -87,8 +87,8 @@ set("Control+Shift+Escape", sh("open -a 'Activity Monitor'"))
 set("Option+Shift+S", sh("open -a Screenshot"))
 set("Option+Shift+P", sh("pmset displaysleepnow"))
 
--- "Quit the compositor" = back to normal macOS
-set("Option+Shift+E", sh("nohup \"$HOME/mac-rice/pause.sh\" >/tmp/mac-rice-pause.log 2>&1 &"))
+-- Option+Shift+E switches between OmniWM and normal macOS. It is handled by
+-- ../toggle, because OmniWM can't hear shortcuts while it is off.
 
 -- OmniWM extras worth keeping (its other default shortcuts are off, see settings.luau)
 set("Option+`", cmd.toggleQuakeTerminal())
