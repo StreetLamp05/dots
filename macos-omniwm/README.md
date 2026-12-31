@@ -41,6 +41,14 @@ each Mac and not tracked here.
 All binds are in `omniwm/init.luau`; layout, gaps, borders and gestures are in
 `omniwm/settings.luau`.
 
+## Multiple monitors
+
+In System Settings > Displays, arrange monitors so they touch only at their
+corners. Where two sit side by side, OmniWM 0.9.7 hides any window that would
+run past the shared edge instead of cutting it off. Then set where they really
+stand in OmniWM's Settings > Displays (Custom Arrangement), so the pointer and
+shortcuts follow your desk.
+
 ## What's here
 
 | Path | What |
@@ -49,6 +57,7 @@ All binds are in `omniwm/init.luau`; layout, gaps, borders and gestures are in
 | `ghostty/` | Terminal, with the look of the Linux kitty config; runs zsh |
 | `zsh/` | CachyOS zsh look (Powerlevel10k, Oh My Zsh), used in Ghostty only; `p10k.zsh` is the prompt, copied to `~/.p10k.zsh` |
 | `fish/` | Linux config adapted for macOS |
+| `screenshot.sh` | Drag-a-box screenshots (`Cmd+Shift+S` or `Option+Shift+S`), saved and copied |
 | `toggle/` | Small background helper that listens for `Option+Shift+E`; built on first `resume.sh` |
 | `scroll/` | Small background helper that reverses mouse wheels but not trackpads; needs Accessibility for `mac-rice-scroll` |
 | `touched-settings.txt` | Every macOS setting this changes |

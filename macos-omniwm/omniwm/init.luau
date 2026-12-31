@@ -84,7 +84,9 @@ set("Option+B", sh("open -a 'Google Chrome' || open -a Safari"))
 set("Option+E", sh("open \"$HOME\""))
 set("Option+A", sh("open 'x-apple.systempreferences:com.apple.Sound-Settings.extension'"))
 set("Control+Shift+Escape", sh("open -a 'Activity Monitor'"))
-set("Option+Shift+S", sh("open -a Screenshot"))
+local screenshot = sh("\"$HOME/mac-rice/screenshot.sh\"") -- like dms screenshot region
+set("Command+Shift+S", screenshot)
+set("Option+Shift+S", screenshot)
 set("Option+Shift+P", sh("pmset displaysleepnow"))
 
 -- Option+Shift+E switches between OmniWM and normal macOS. It is handled by

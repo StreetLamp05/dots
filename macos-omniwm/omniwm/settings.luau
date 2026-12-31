@@ -38,6 +38,7 @@ local settings: OmniWMSettings = {
         mouseMoveModifier = "option",
     },
     clipboard = { historyEnabled = true },
+    workspaceBar = { hideInNativeFullscreen = true }, -- keep the bar off fullscreen videos
     -- Listing any hotkey leaves all other built-in global shortcuts unassigned.
     -- All binds live in init.luau.
     hotkeys = { { id = "switchWorkspace.0", binding = "Unassigned" } },

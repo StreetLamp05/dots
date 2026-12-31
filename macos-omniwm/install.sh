@@ -39,7 +39,7 @@ grep -vE '^[[:space:]]*(#|$)' "$SRC/touched-settings.txt" | cut -d'|' -f1 | sort
   else run defaults export "$d" "$DEST/backup/$d.plist"; fi
 done
 
-for f in omniwm/init.luau omniwm/settings.luau omniwm/shell/shell.luau ghostty zsh fish lib.sh pause.sh resume.sh uninstall.sh toggle/hotkey.swift toggle/toggle.sh scroll/scroll.swift touched-settings.txt apps-added.txt; do
+for f in omniwm/init.luau omniwm/settings.luau omniwm/shell/shell.luau ghostty zsh fish lib.sh pause.sh resume.sh uninstall.sh screenshot.sh toggle/hotkey.swift toggle/toggle.sh scroll/scroll.swift touched-settings.txt apps-added.txt; do
   if [ -e "$DEST/$f" ]; then
     diff -rq "$SRC/$f" "$DEST/$f" >/dev/null && continue
     run mkdir -p "$DEST/replaced-$STAMP/$(dirname "$f")"
